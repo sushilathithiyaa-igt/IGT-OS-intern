@@ -1,0 +1,63 @@
+# Dependencies
+node_modules/
+/node_modules
+**/node_modules/
+
+# Next.js build output and cache
+.next/
+/.next/
+**/.next/
+**/.next-*/
+
+# Isolated regression environment (generated throwaway credentials, logs)
+.regress/
+
+# Production build output
+dist/
+build/
+out/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+# Local tool state (keep the shared preview config)
+.claude/*
+!.claude/launch.json
+!.claude/skills/
+!.claude/skills/**
+.gemini/
+
+# Local-only files that must never be committed
+LOCAL_LOGINS.md
+PulseOS--live-main/
+# Screenshot evidence is regenerable (scripts/e2e/ui-shots.mjs) and shipped in handoff packages, not in history
+docs/igt-os/evidence/**/*.png
+docs/igt-os/evidence/**/*.jpg
+
+# Env files: never commit real values; examples are allowed
+!.env.example
+!**/.env.example
+# Tracked-by-mistake artifacts (never commit)
+.next_dev.log
+v6 frontend/
+generated_users.sql
+*.sql.local
+frontend/eslint.json
+frontend/lint_output.txt
+*.bak
+
+# Temporary local developer access notes (throwaway test credentials) - never commit
+docs/igt-os/LOCAL_DEV_ACCESS.md

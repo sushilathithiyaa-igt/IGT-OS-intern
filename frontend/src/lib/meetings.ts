@@ -1,0 +1,14 @@
+import type { ChipTone } from '@/components/ui/StatusChip';
+
+// Shapes and words of the meeting inbox.
+export type Kind = 'task' | 'decision' | 'commitment';
+export interface MeetingRow { id: string; title: string; clientId: string | null; clientName: string | null; heldOn: string | null; source: string; sourceUrl: string | null; removed: Record<string, number>; review: 'open' | 'done' | 'dismissed'; deliveries: number; broughtBy: string | null; createdAt: string; old: boolean; total: number; open: number }
+export interface Proposal { id: string; kind: Kind; title: string; quote: string | null; saidAt: string | null; foundBy: string; ownerSaid: string | null; owners: { id: string; name: string }[]; dueSaid: string | null; dueOn: string | null; priority: string; flags: string[]; status: string; recordKind: Kind | null; recordId: string | null; note: string | null; lastError: string | null; decidedBy: string | null; decidedAt: string | null; version: number; similar: { id: string; title: string }[] }
+export type MeetingFull = Omit<MeetingRow, 'old' | 'total' | 'open' | 'heldOn'> & { heldOn: string; body: string; projectId: string | null; proposals: Proposal[] };
+export const KIND: Record<Kind, string> = { task: 'Task', decision: 'Decision', commitment: 'Commitment' };
+export const SOURCE: Record<string, string> = { manual: 'Own notes', fathom: 'Fathom', gemini: 'Gemini notes', wispr: 'Wispr Flow', plaud: 'Plaud', calendar: 'Google Calendar', analysis: 'Earlier analysis' };
+export const REVIEW: Record<string, [string, ChipTone]> = { open: ['To check', 'warning'], done: ['Checked', 'success'], dismissed: ['Put aside', 'neutral'] };
+export const FLAG_SHORT: Record<string, string> = { who: 'Not clear who', name: 'The name may be spelled differently', when: 'No clear day', day: 'The day is counted from the meeting', past: 'That day is over' };
+export const FLAG: Record<string, string> = { who: 'The notes do not say clearly who does it. Choose the person.', name: 'The name in the notes is not exactly a name in the team. Check it.', when: 'The notes have no clear day. Choose one.', day: 'The day is counted from the day of the meeting. Check it.', past: 'The day in the notes is over. Choose a new one.' };
+const OUT: [string, string, string][] = [['patients', 'line about a patient', 'lines about patients'], ['secrets', 'password or code', 'passwords or codes'], ['contacts', 'phone number or email address', 'phone numbers or email addresses'], ['numbers', 'long number', 'long numbers'], ['orders', 'line that gave orders to software', 'lines that gave orders to software']];
+export const takenOut = (r: Record<string, number>) => { const l = OUT.filter(([k]) => r?.[k]).map(([k, one, many]) => `${r[k]} ${r[k] === 1 ? one : many}`); return l.length ? `Left out for safety: ${l.join(', ')}.` : null; };
